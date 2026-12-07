@@ -19,7 +19,7 @@ api_version = "2026-10"
 
   [[webhooks.subscriptions]]
   topics = ["customers/create"]
-  uri = "/api/webhooks/customers-create"
+  uri = "https://irrigatingintelligence.com/api/shopify/webhooks/customers-create"
 
   [[webhooks.subscriptions]]
   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
