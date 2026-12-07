@@ -1,13 +1,13 @@
-name = "irrigating-au-wholesale-abn-validator"
+name = "Irrigating AU ABN & GST Verify"
 client_id = "97cfd27c68d54df195bcadfd25999c7d"
-application_url = "https://irrigatingintelligence.com/shopify"
+application_url = "https://irrigatingintelligence.com/ecommerce"
 embedded = true
 
 [build]
 automatically_update_urls_on_dev = true
 
 [access_scopes]
-scopes = "read_customers,write_customers"
+scopes = "read_customers,write_customers,write_app_proxy"
 
 [auth]
 redirect_urls = [
@@ -15,7 +15,7 @@ redirect_urls = [
 ]
 
 [webhooks]
-api_version = "2026-01"
+api_version = "2026-10"
 
   [[webhooks.subscriptions]]
   topics = ["customers/create"]
@@ -23,7 +23,7 @@ api_version = "2026-01"
 
   [[webhooks.subscriptions]]
   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
-  uri = "/api/webhooks/compliance"
+  uri = "https://irrigatingintelligence.com/api/shopify/webhooks/shop/redact"
 
 [app_proxy]
 url = "https://irrigatingintelligence.com/api/proxy/abn-verify"

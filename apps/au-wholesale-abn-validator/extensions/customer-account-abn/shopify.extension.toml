@@ -1,0 +1,28 @@
+api_version = "2026-10"
+
+[[extensions]]
+type = "ui_extension"
+name = "Irrigating AU ABN Profile Block"
+handle = "customer-account-abn"
+
+  [[extensions.targeting]]
+  module = "./src/ProfileAbnBlock.jsx"
+  target = "customer-account.profile.block.render"
+
+  [extensions.capabilities]
+  network_access = true
+
+  [[extensions.metafields]]
+  namespace = "$app:irrigating_kyb"
+  key = "abn"
+  owner_type = "customer"
+
+  [[extensions.metafields]]
+  namespace = "$app:irrigating_kyb"
+  key = "gst_registered"
+  owner_type = "customer"
+
+  [[extensions.metafields]]
+  namespace = "$app:irrigating_kyb"
+  key = "asic_status"
+  owner_type = "customer"

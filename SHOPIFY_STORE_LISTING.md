@@ -1,38 +1,30 @@
 # Shopify App Store Submission Packet (Apps 3A & 3B)
 
 Both apps adhere strictly to Shopify's 2026 App Store requirements:
-- **API Version:** GraphQL Admin API `2026-01`
-- **Billing:** Native Shopify Billing API (`appSubscriptionCreate`)
-- **Storefront Integration:** Online Store 2.0 Theme App Extensions + App Proxies (zero `theme.liquid` injection)
+- **API Version:** GraphQL Admin API `2026-10`
+- **Billing:** Native Shopify Billing API / App Pricing (`appSubscriptionCreate`)
+- **Storefront & Account Integration:** Customer Account UI Extensions + Online Store 2.0 Theme App Extensions + App Proxies (all Shopify plans including Basic, Grow, Advanced, and Plus; zero `theme.liquid` edits)
 - **Compliance Webhooks:** HMAC-SHA256 verified `customers/data_request`, `customers/redact`, `shop/redact`
-- **Privacy Policy URL:** `https://irrigatingintelligence.com/privacy/shopify-apps`
-- **App Showcase & Scanner URL:** `https://irrigatingintelligence.com/shopify`
+- **Privacy Policy URL:** `https://irrigatingintelligence.com/privacy/merchant-apps`
+- **App Showcase & Scanner URL:** `https://irrigatingintelligence.com/ecommerce`
 
 ---
 
-## App 3A: Irrigating AI-Search, llms.txt & Schema Optimizer
-- **Pricing:** `$15 USD / month` (7-day free trial via Shopify Billing API)
-- **Scopes:** `read_products,read_content`
-- **App Proxy:** `/apps/llms`
-- **Icon:** `store-assets/app-3a-icon-1200x1200.png` (1200x1200)
-- **Banner:** `store-assets/app-3a-banner-1600x900.png` (1600x900)
-- **Key Features:**
-  1. Auto-generates `/llms.txt` product and collection catalog for ChatGPT Shopping, Claude, and Perplexity.
-  2. Audits `robots.txt` access across 12 AI crawlers (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, etc.).
-  3. Online Store 2.0 Theme App Block adds Schema.org `Product` + `Offer` JSON-LD and `<link rel="alternate" type="text/markdown">` without editing theme files.
-
----
-
-## App 3B: Irrigating AU Wholesale ABN & GST Auto-Validator
-- **Pricing:** `$19 USD / month` Starter (up to 250 validations/mo) | `$39 USD / month` Pro (unlimited) with 14-day free trial
-- **Scopes:** `read_customers,write_customers`
+## Flagship Submission: App 3B - Irrigating AU ABN & GST Verify
+- **Pricing:** `$19 USD / month` Starter (14-day free trial) | `$39 USD / month` Pro (daily monitoring + bulk admin audit)
+- **Scopes:** `read_customers,write_customers,write_app_proxy`
 - **App Proxy:** `/apps/abn-verify`
+- **Extensions Included:**
+  - `extensions/wholesale-abn-form` (Online Store 2.0 Theme App Block)
+  - `extensions/customer-account-abn` (Preact Customer Account UI Extension supporting Basic, Grow, Advanced, and Plus plans)
 - **Icon:** `store-assets/app-3b-icon-1200x1200.png` (1200x1200)
-- **Banner:** `store-assets/app-3b-banner-1600x900.png` (1600x900)
-- **Key Features:**
-  1. Live storefront Theme App Block verifies 11-digit ABNs and GST status on wholesale registration pages.
-  2. `customers/create` webhook checks ABR + ASIC status via Irrigating Intelligence `/api/au-kyb`.
-  3. Automatically adds `abn-verified`, `gst-registered`, `wholesale-approved`, or `abn-review-required` customer tags and `irrigating_kyb.*` metafields via GraphQL `2026-01`.
+- **Banner & Screenshots:** `store-assets/app-3b-banner-1600x900.png`, `app-3b-shot-1-signup.png`, `app-3b-shot-2-tags.png`, `app-3b-shot-3-kyb.png`
+
+---
+
+## Deprecated / Killed: App 3A (/llms.txt & AI-SEO Optimizer)
+- **Status:** Deprecated (do not submit for App Store review).
+- **Reason:** Shopify rolled out native `/llms.txt` and `/agents.md` storefront routes in May 2026 overriding URL redirects/proxies, while Nov 10, 2026 review limits restrict organizations to 1 app in review at a time. The live `/api/shopify-preview` web scanner remains available on `irrigatingintelligence.com/ecommerce` as a free SEO lead magnet.
 
 ---
 

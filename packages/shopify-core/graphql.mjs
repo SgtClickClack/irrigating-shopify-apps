@@ -1,7 +1,7 @@
-export const DEFAULT_SHOPIFY_API_VERSION = '2026-01';
+export const DEFAULT_SHOPIFY_API_VERSION = '2026-10';
 
 /**
- * Execute a Shopify Admin GraphQL 2026-01 query or mutation.
+ * Execute a Shopify Admin GraphQL 2026-10 query or mutation.
  */
 export async function shopifyAdminGraphql(
   shopDomain,

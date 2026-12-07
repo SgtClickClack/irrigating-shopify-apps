@@ -85,8 +85,26 @@ const drgdEval = evaluateWholesaleCustomer({
 assert.equal(drgdEval.approved, false);
 assert.ok(drgdEval.tags.includes('abn-review-required'));
 
-// Zero em-dash / en-dash / secret leak scan across monorepo
+// Verify App 3B brand-first TOML, 2026-10 GraphQL API version, and Customer Account UI Extension
 const root = path.resolve(import.meta.dirname, '..');
+const { DEFAULT_SHOPIFY_API_VERSION } = await import('../packages/shopify-core/graphql.mjs');
+assert.equal(DEFAULT_SHOPIFY_API_VERSION, '2026-10');
+
+const app3bToml = fs.readFileSync(
+  path.join(root, 'apps', 'au-wholesale-abn-validator', 'shopify.app.toml'),
+  'utf8'
+);
+assert.ok(app3bToml.includes('name = "Irrigating AU ABN & GST Verify"'), 'App 3B must use brand-first name');
+assert.ok(app3bToml.includes('api_version = "2026-10"'), 'App 3B webhooks must target 2026-10');
+
+const custExtToml = fs.readFileSync(
+  path.join(root, 'apps', 'au-wholesale-abn-validator', 'extensions', 'customer-account-abn', 'shopify.extension.toml'),
+  'utf8'
+);
+assert.ok(custExtToml.includes('network_access = true'), 'Customer Account UI extension requires network_access = true');
+assert.ok(custExtToml.includes('owner_type = "customer"'), 'Customer Account UI extension metafields must declare owner_type = "customer"');
+
+// Zero em-dash / en-dash / secret leak scan across monorepo
 const SECRET_PREFIX_RE = new RegExp('(?:rk|sk)_' + 'live_');
 function scan(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
