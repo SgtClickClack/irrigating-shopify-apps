@@ -1,0 +1,36 @@
+{% comment %}
+  Irrigating Intelligence AI-Search & Product Schema Theme App Block (Online Store 2.0)
+{% endcomment %}
+<link rel="alternate" type="text/markdown" href="/apps/llms" title="{{ shop.name | escape }} llms.txt" />
+
+{% if product %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | truncate: 500 | json }},
+  "sku": {{ product.selected_or_first_available_variant.sku | json }},
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | json }}
+  },
+  "url": "{{ shop.url }}{{ product.url }}",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": "{{ product.selected_or_first_available_variant.price | money_without_currency | remove: ',' }}",
+    "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "url": "{{ shop.url }}{{ product.url }}"
+  }
+}
+</script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "AI Search & llms.txt",
+  "target": "head",
+  "settings": []
+}
+{% endschema %}

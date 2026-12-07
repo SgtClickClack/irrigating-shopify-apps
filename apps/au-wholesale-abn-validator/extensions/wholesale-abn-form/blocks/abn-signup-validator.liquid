@@ -1,0 +1,32 @@
+<div class="ii-abn-widget" style="border:1px solid #cbd5e1;border-radius:10px;padding:16px;margin:12px 0;">
+  <label for="ii-wholesale-abn" style="display:block;font-weight:700;margin-bottom:6px;">
+    Australian Business Number (ABN)
+  </label>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <input
+      id="ii-wholesale-abn"
+      name="customer[note]"
+      type="text"
+      inputmode="numeric"
+      placeholder="e.g. 53 102 443 916"
+      style="flex:1;padding:10px;border:1px solid #94a3b8;border-radius:8px;"
+    />
+    <button
+      id="ii-verify-abn-btn"
+      type="button"
+      style="padding:10px 14px;border:none;border-radius:8px;background:#0f172a;color:#ffffff;font-weight:700;cursor:pointer;"
+    >
+      Verify ABN
+    </button>
+  </div>
+  <p id="ii-abn-status" style="margin:8px 0 0;font-size:13px;color:#334155;"></p>
+</div>
+<script src="{{ 'abn-validator.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Wholesale ABN Validator",
+  "target": "section",
+  "settings": []
+}
+{% endschema %}

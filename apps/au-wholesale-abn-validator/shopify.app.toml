@@ -1,0 +1,31 @@
+name = "irrigating-au-wholesale-abn-validator"
+client_id = "REPLACE_WITH_SHOPIFY_PARTNER_CLIENT_ID"
+application_url = "https://irrigatingintelligence.com/shopify"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+scopes = "read_customers,write_customers"
+
+[auth]
+redirect_urls = [
+  "https://irrigatingintelligence.com/shopify/auth/callback"
+]
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = ["customers/create"]
+  uri = "/api/webhooks/customers-create"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "/api/webhooks/compliance"
+
+[app_proxy]
+url = "https://irrigatingintelligence.com/api/proxy/abn-verify"
+subpath = "abn-verify"
+prefix = "apps"
