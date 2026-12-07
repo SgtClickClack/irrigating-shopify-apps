@@ -1,5 +1,5 @@
 name = "irrigating-au-wholesale-abn-validator"
-client_id = "REPLACE_WITH_SHOPIFY_PARTNER_CLIENT_ID"
+client_id = "97cfd27c68d54df195bcadfd25999c7d"
 application_url = "https://irrigatingintelligence.com/shopify"
 embedded = true
 
