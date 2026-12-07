@@ -1,6 +1,6 @@
 name = "Irrigating AU ABN & GST Verify"
 client_id = "97cfd27c68d54df195bcadfd25999c7d"
-application_url = "https://irrigatingintelligence.com/ecommerce"
+application_url = "https://irrigatingintelligence.com/api/shopify/app"
 embedded = true
 
 [build]
@@ -11,6 +11,7 @@ scopes = "read_customers,write_customers,write_app_proxy"
 
 [auth]
 redirect_urls = [
+  "https://irrigatingintelligence.com/api/shopify/auth/callback",
   "https://irrigatingintelligence.com/shopify/auth/callback"
 ]
 
