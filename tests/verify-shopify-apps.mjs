@@ -102,7 +102,7 @@ const custExtToml = fs.readFileSync(
   'utf8'
 );
 assert.ok(custExtToml.includes('network_access = true'), 'Customer Account UI extension requires network_access = true');
-assert.ok(custExtToml.includes('owner_type = "customer"'), 'Customer Account UI extension metafields must declare owner_type = "customer"');
+assert.ok(/owner_type\s*=\s*"CUSTOMER"/i.test(custExtToml), 'Customer Account UI extension metafields must declare owner_type = "CUSTOMER"');
 
 // Zero em-dash / en-dash / secret leak scan across monorepo
 const SECRET_PREFIX_RE = new RegExp('(?:rk|sk)_' + 'live_');

@@ -4,6 +4,7 @@ api_version = "2026-10"
 type = "ui_extension"
 name = "Irrigating AU ABN Profile Block"
 handle = "customer-account-abn"
+uid = "b7507d8e-bf51-d6cc-1828-554fb442b3fdd6359879"
 
   [[extensions.targeting]]
   module = "./src/ProfileAbnBlock.jsx"
@@ -15,14 +16,14 @@ handle = "customer-account-abn"
   [[extensions.metafields]]
   namespace = "$app:irrigating_kyb"
   key = "abn"
-  owner_type = "customer"
+  owner_type = "CUSTOMER"
 
   [[extensions.metafields]]
   namespace = "$app:irrigating_kyb"
   key = "gst_registered"
-  owner_type = "customer"
+  owner_type = "CUSTOMER"
 
   [[extensions.metafields]]
   namespace = "$app:irrigating_kyb"
   key = "asic_status"
-  owner_type = "customer"
+  owner_type = "CUSTOMER"
