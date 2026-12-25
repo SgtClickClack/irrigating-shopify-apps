@@ -30,3 +30,7 @@ api_version = "2026-10"
 url = "https://irrigatingintelligence.com/api/proxy/abn-verify"
 subpath = "abn-verify"
 prefix = "apps"
+
+# Storefront code only calls the store's own app proxy (/apps/abn-verify), so no external servers.
+[network_access]
+allowed_sources = []
