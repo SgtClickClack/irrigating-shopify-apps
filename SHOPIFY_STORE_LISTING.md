@@ -2,7 +2,7 @@
 
 Both apps adhere strictly to Shopify's 2026 App Store requirements:
 - **API Version:** GraphQL Admin API `2026-10`
-- **Billing:** Native Shopify Billing API / App Pricing (`appSubscriptionCreate`)
+- **Billing:** Shopify App Pricing (Shopify hosts the plan page; do not call `appSubscriptionCreate`)
 - **Storefront & Account Integration:** Customer Account UI Extensions + Online Store 2.0 Theme App Extensions + App Proxies (all Shopify plans including Basic, Grow, Advanced, and Plus; zero `theme.liquid` edits)
 - **Compliance Webhooks:** HMAC-SHA256 verified `customers/data_request`, `customers/redact`, `shop/redact`
 - **Privacy Policy URL:** `https://irrigatingintelligence.com/privacy/merchant-apps`
@@ -11,7 +11,7 @@ Both apps adhere strictly to Shopify's 2026 App Store requirements:
 ---
 
 ## Flagship Submission: App 3B - Irrigating AU ABN & GST Verify
-- **Pricing:** `$19 USD / month` Starter (14-day free trial) | `$39 USD / month` Pro (daily monitoring + bulk admin audit)
+- **Pricing:** `$19 USD / month` Starter (14-day free trial) | `$39 USD / month` Pro (unlimited customer checks). Starter covers 250 checks a month. Do not advertise alerts, metafields or priority approval: they are not built
 - **Scopes:** `read_customers,write_customers,write_app_proxy`
 - **App Proxy:** `/apps/abn-verify`
 - **Extensions Included:**

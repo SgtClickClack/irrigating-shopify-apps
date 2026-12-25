@@ -26,8 +26,10 @@ api_version = "2026-10"
   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
   uri = "https://irrigatingintelligence.com/api/shopify/webhooks/shop/redact"
 
+# Shopify adds a trailing slash when the store path is bare, and the site redirects that to a 404.
+# So the storefront calls /apps/abn-verify/abn-verify, which maps to /api/proxy/abn-verify.
 [app_proxy]
-url = "https://irrigatingintelligence.com/api/proxy/abn-verify"
+url = "https://irrigatingintelligence.com/api/proxy"
 subpath = "abn-verify"
 prefix = "apps"
 

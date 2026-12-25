@@ -13,19 +13,19 @@
     }
     statusEl.textContent = 'Verifying ABN and GST status with ABR...';
     statusEl.style.color = '#334155';
-    fetch('/apps/abn-verify?abn=' + encodeURIComponent(abn))
+    fetch('/apps/abn-verify/abn-verify?abn=' + encodeURIComponent(abn))
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        if (data && data.approved) {
+        if (data && data.valid) {
           statusEl.textContent = 'Verified: ' + (data.entityName || abn) + (data.gstRegistered ? ' (GST Registered)' : ' (Not GST Registered)');
           statusEl.style.color = '#047857';
         } else {
-          statusEl.textContent = 'ABN could not be auto-approved. Please check your 11-digit ABN.';
+          statusEl.textContent = 'We could not verify this ABN. Check the number and try again.';
           statusEl.style.color = '#be123c';
         }
       })
       .catch(function () {
-        statusEl.textContent = 'Unable to verify right now. Your ABN will be checked upon signup.';
+        statusEl.textContent = 'We could not check this ABN right now. Please try again shortly.';
         statusEl.style.color = '#b45309';
       });
   });
